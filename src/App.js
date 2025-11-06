@@ -1,102 +1,8 @@
 
 
-// import React, { useState, useRef } from "react";
-// import Book from "./components/Book";
-// import data from "./data/books.json"; // adjust path if needed
-// import "./App.css";
-
-// function App() {
-//   // load books.json into state
-//   const [books] = useState(data);
-//   const dialogRef = useRef(null); // React ref for the dialog
-
-//   const handleOpenDialog = () => {
-//     if (dialogRef.current) {
-//       dialogRef.current.showModal(); // open the dialog
-//     }
-//   };
-
-//   const handleCloseDialog = () => {
-//     if (dialogRef.current) {
-//       dialogRef.current.close(); // close the dialog
-//     }
-//   };
-
-//   return (
-//     <div className="app">
-//       <header className="header">
-//         <h1>Esteban's Book Catalog V5</h1>
-//       </header>
-
-//       <main className="content">
-//         <div className="add-button-column">
-//           <button className="add-button" onClick={handleOpenDialog}>
-//             + Add
-//           </button>
-//         </div>
-
-//         <div className="book-grid">
-//           {books.map((book) => (
-//             <Book key={book.isbn13} book={book} />
-//           ))}
-//         </div>
-//       </main>
-
-//       <footer className="footer">
-//         <p>© 2025 Esteban's Catalog - V3</p>
-//       </footer>
-
-//       {/* Dialog element */}
-//       <dialog ref={dialogRef} className="book-dialog">
-//   <h2 className="dialog-title">Add a New Book</h2>
-//   <form method="dialog" className="book-form">
-//     <label className="form-label">
-//       Title:
-//       <input type="text" name="title" className="form-input" required />
-//     </label>
-
-//     <label className="form-label">
-//       Author:
-//       <input type="text" name="author" className="form-input" required />
-//     </label>
-
-//     <label className="form-label">
-//       Publisher:
-//       <input type="text" name="publisher" className="form-input" required />
-//     </label>
-
-//     <label className="form-label">
-//       Publication Year:
-//       <input type="number" name="year" className="form-input" min="0" max="2100" required />
-//     </label>
-
-//     <label className="form-label">
-//       Language:
-//       <input type="text" name="language" className="form-input" required />
-//     </label>
-
-//     <label className="form-label">
-//       Pages:
-//       <input type="number" name="pages" className="form-input" min="1" required />
-//     </label>
-
-//     <div className="form-buttons">
-//       <button type="submit" className="submit-button">Add Book</button>
-//       <button type="button" className="close-button" onClick={handleCloseDialog}>
-//         Close
-//       </button>
-//     </div>
-//   </form>
-// </dialog>
-
-//     </div>
-//   );
-// }
-
-// export default App;
-
 import React, { useState, useRef, useEffect } from "react";
 import Book from "./components/Book";
+import BookDetails from "./components/BookDetails";
 import data from "./data/books.json";
 import "./App.css";
 
@@ -114,6 +20,7 @@ function App() {
   const [currentBook, setCurrentBook] = useState(null);
   const [view, setView] = useState(() => localStorage.getItem('catalogView') || 'catalog'); // 'catalog' | 'loans'
   const [loans, setLoans] = useState([]); // { isbn13, borrower, weeks, dueDateISO }
+  const [selectedBookForDetails, setSelectedBookForDetails] = useState(null);
 
   // Load books from local storage and merge with initial data
   useEffect(() => {
@@ -302,10 +209,18 @@ function App() {
     form.reset();
   };
 
+  const handleViewDetails = (book) => {
+    setSelectedBookForDetails(book);
+  };
+
+  const handleCloseDetails = () => {
+    setSelectedBookForDetails(null);
+  };
+
   return (
     <div className="app">
       <header className="header">
-        <h1>Esteban's Book Catalog V5</h1>
+        <h1>Esteban's Book Catalog V7</h1>
         <div style={{ marginTop: "0.5rem" }}>
           {view === 'catalog' ? (
             <button className="update-button" onClick={() => setView('loans')}>Go to Loans</button>
@@ -316,7 +231,9 @@ function App() {
       </header>
 
       <main className="content">
-        {view === 'catalog' ? (
+        {selectedBookForDetails ? (
+          <BookDetails book={selectedBookForDetails} onClose={handleCloseDetails} />
+        ) : view === 'catalog' ? (
           <>
             <div className="add-button-column">
               <button className="add-button" onClick={handleOpenAddDialog}>
@@ -397,6 +314,7 @@ function App() {
                     book={book}
                     onSelect={() => handleSelectBook(book.isbn13)}
                     isOnLoan={loanedIsbnSet.has(book.isbn13)}
+                    onViewDetails={handleViewDetails}
                   />
                 ))
               )}
@@ -454,7 +372,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p>© 2025 Esteban's Catalog - V5</p>
+        <p>© 2025 Esteban's Catalog - V7</p>
       </footer>
 
       {/* Add Book Dialog */}

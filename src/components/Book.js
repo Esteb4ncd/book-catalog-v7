@@ -41,7 +41,14 @@
 
 import React from "react";
 
-export default function Book({ book, onSelect, isOnLoan }) {
+export default function Book({ book, onSelect, isOnLoan, onViewDetails }) {
+  const handleViewDetails = (e) => {
+    e.stopPropagation(); // Prevent triggering onSelect
+    if (onViewDetails) {
+      onViewDetails(book);
+    }
+  };
+
   return (
     <div
       className={`book-card ${book.selected ? "selected" : ""}`}
@@ -60,14 +67,12 @@ export default function Book({ book, onSelect, isOnLoan }) {
         {book.pages && ` • ${book.pages} pages`}
       </p>
       <p className="book-price">{book.price}</p>
-      <a
-        href={book.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="book-link"
+      <button
+        onClick={handleViewDetails}
+        className="view-details-button"
       >
         View Details
-      </a>
+      </button>
     </div>
   );
 }

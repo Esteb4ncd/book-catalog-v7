@@ -1,4 +1,4 @@
-https://Esteb4ncd.github.io/book-catalog-v6
+https://Esteb4ncd.github.io/book-catalog-v7
 
 # Assignment Criteria
 
@@ -90,4 +90,4 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# book-catalog-v6
+# book-catalog-v7
