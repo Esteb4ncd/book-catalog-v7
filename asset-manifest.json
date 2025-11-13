@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/book-catalog-v7/static/css/main.97c162d4.css",
-    "main.js": "/book-catalog-v7/static/js/main.d76e253c.js",
+    "main.css": "/book-catalog-v7/static/css/main.baf8d451.css",
+    "main.js": "/book-catalog-v7/static/js/main.7ebcfa31.js",
     "static/js/453.abe05201.chunk.js": "/book-catalog-v7/static/js/453.abe05201.chunk.js",
     "index.html": "/book-catalog-v7/index.html",
-    "main.97c162d4.css.map": "/book-catalog-v7/static/css/main.97c162d4.css.map",
-    "main.d76e253c.js.map": "/book-catalog-v7/static/js/main.d76e253c.js.map",
+    "main.baf8d451.css.map": "/book-catalog-v7/static/css/main.baf8d451.css.map",
+    "main.7ebcfa31.js.map": "/book-catalog-v7/static/js/main.7ebcfa31.js.map",
     "453.abe05201.chunk.js.map": "/book-catalog-v7/static/js/453.abe05201.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.97c162d4.css",
-    "static/js/main.d76e253c.js"
+    "static/css/main.baf8d451.css",
+    "static/js/main.7ebcfa31.js"
   ]
 }
