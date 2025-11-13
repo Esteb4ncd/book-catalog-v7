@@ -116,6 +116,11 @@ function App() {
       alert("Please select a book to update.");
       return;
     }
+    const isOnLoan = loans.some(loan => loan.isbn13 === selectedBook.isbn13);
+    if (isOnLoan) {
+      alert("You cannot edit a book that is currently on loan. Please mark it as returned first.");
+      return;
+    }
     setCurrentBook(selectedBook);
     if (updateDialogRef.current) updateDialogRef.current.showModal();
   };
@@ -181,6 +186,16 @@ function App() {
   };
 
   const handleDeleteSelected = () => {
+    const selectedBooks = books.filter((book) => book.selected);
+    if (selectedBooks.length === 0) return;
+    const hasOnLoan = selectedBooks.some(book =>
+      loans.some(loan => loan.isbn13 === book.isbn13)
+    );
+    if (hasOnLoan) {
+      alert("You cannot delete a book that is currently on loan. Please mark it as returned first.");
+      return;
+    }
+
     const remaining = books.filter((book) => !book.selected);
     setBooks(remaining);
     // Optionally remove loans for deleted books
@@ -189,6 +204,8 @@ function App() {
 
   // Derived helpers for loans
   const loanedIsbnSet = new Set(loans.map(l => l.isbn13));
+  const selectedBook = books.find(b => b.selected);
+  const isSelectedBookOnLoan = selectedBook ? loanedIsbnSet.has(selectedBook.isbn13) : false;
   const availableBooks = books.filter(b => !loanedIsbnSet.has(b.isbn13));
   const getBookTitle = (isbn13) => books.find(b => b.isbn13 === isbn13)?.title || 'Unknown Title';
   const formatDueDate = (iso) => new Date(iso).toLocaleDateString();
@@ -239,10 +256,18 @@ function App() {
               <button className="add-button" onClick={handleOpenAddDialog}>
                 + Add
               </button>
-              <button className="update-button" onClick={handleOpenUpdateDialog}>
+              <button
+                className="update-button"
+                onClick={handleOpenUpdateDialog}
+                disabled={!selectedBook || isSelectedBookOnLoan}
+              >
                 Update
               </button>
-              <button className="delete-button" onClick={handleDeleteSelected}>
+              <button
+                className="delete-button"
+                onClick={handleDeleteSelected}
+                disabled={!selectedBook || isSelectedBookOnLoan}
+              >
                 Delete
               </button>
 
